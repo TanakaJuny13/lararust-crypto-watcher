@@ -1,10 +1,13 @@
 import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/svelte';
 
+import AppLayout from './layouts/AppLayout.svelte';
+
 void createInertiaApp({
     serverHead: true,
+    layout: (name) => (name === 'Error' || name.startsWith('auth/') ? undefined : AppLayout),
     progress: {
-        color: '#F53003',
+        color: 'var(--color-accent)',
     },
 });
 

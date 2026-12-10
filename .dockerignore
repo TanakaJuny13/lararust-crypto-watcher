@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+.agents.zip
+.cargo/config.local.toml
+target
+node_modules
+public/build
+public/hot
+bootstrap/ssr
+storage/app/*.sqlite*
+storage/logs/*.log

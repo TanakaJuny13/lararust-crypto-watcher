@@ -7,8 +7,11 @@ pub fn create() -> Application {
 }
 
 pub fn configure() -> ApplicationBuilder {
+    // Windows backslashes make the framework panic when it turns the SQLite path into a URL...
+    let base_path = env!("CARGO_MANIFEST_DIR").replace('\\', "/");
+
     crate::configure()
-        .for_testing(env!("CARGO_MANIFEST_DIR"))
+        .for_testing(base_path)
         .with_envs([
             ("APP_ENV", "testing"),
             ("APP_DEBUG", "true"),
